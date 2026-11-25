@@ -1,0 +1,219 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell)$",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^(Edit|MultiEdit|Write|NotebookEdit)$",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^(Read|Grep|Glob)$",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell)$|^(Edit|MultiEdit|Write|NotebookEdit)$|^(Read|Grep|Glob)$|^mcp__.*|^(WebFetch|WebSearch)$",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 5,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 5,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 5,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 5,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 5,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 5,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://secguardrail.com/api/hooks/claude-code",
+            "headers": {
+              "Authorization": "Bearer ${GUARDRAIL_HOOK_KEY}"
+            },
+            "allowedEnvVars": [
+              "GUARDRAIL_HOOK_KEY"
+            ],
+            "timeout": 5,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}
