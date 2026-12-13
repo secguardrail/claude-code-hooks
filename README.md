@@ -20,7 +20,7 @@ The hooks call `https://secguardrail.com/api/hooks/claude-code`. Read the script
 
 ## Install
 
-1. Create a workspace at [secguardrail.com/signup](https://secguardrail.com/signup?utm_source=github&utm_medium=repo&utm_campaign=claude-code-hooks) (Free plan: 1 developer).
+1. Request access at [secguardrail.com/signup](https://secguardrail.com/signup?utm_source=github&utm_medium=repo&utm_campaign=claude-code-hooks) to get a workspace.
 2. In the dashboard, **Integrations → Claude Code → Add Agent**. Copy the key (`grcc_…`). It is shown once; SecGuardRail stores its hash, never the key.
 3. Set the key in your shell, so it stays out of settings files and out of git:
 
